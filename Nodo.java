@@ -1,6 +1,3 @@
-/**
- * Nodo del árbol: representa un archivo o un directorio del sistema de archivos.
- */
 public class Nodo {
 
     public enum Tipo {
@@ -20,8 +17,8 @@ public class Nodo {
     }
 
     private final String nombre;
-    private final String extension; // vacío para directorios
-    private final long tamano;      // en bytes (0 para directorios)
+    private final String extension; 
+    private final long tamano;      
     private final Tipo tipo;
 
     Nodo izquierdo;
@@ -34,12 +31,10 @@ public class Nodo {
         this.tipo = tipo;
     }
 
-    /** Crea un directorio (sin extensión y con tamaño 0). */
     public static Nodo directorio(String nombre) {
         return new Nodo(nombre, "", 0, Tipo.DIRECTORIO);
     }
 
-    /** Crea un archivo. */
     public static Nodo archivo(String nombre, String extension, long tamano) {
         return new Nodo(nombre, extension, tamano, Tipo.ARCHIVO);
     }
@@ -59,7 +54,6 @@ public class Nodo {
         return extension.isEmpty() ? "-" : extension;
     }
 
-    /** Información del elemento en el formato pedido. */
     public String informacion() {
         return "Nombre: " + nombre + "\n"
              + "Extensión: " + extensionParaMostrar() + "\n"
@@ -67,7 +61,6 @@ public class Nodo {
              + "Tamaño: " + tamano + " bytes";
     }
 
-    /** Información en una sola línea (para los recorridos). */
     @Override
     public String toString() {
         return "Nombre: " + nombre
