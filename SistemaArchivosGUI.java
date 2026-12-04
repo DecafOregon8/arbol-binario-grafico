@@ -8,7 +8,6 @@ import java.util.List;
 import java.util.function.BooleanSupplier;
 import javax.swing.*;
 
-/** Versión gráfica del sistema de archivos (ABB). Usa Nodo y ArbolArchivos. */
 public class SistemaArchivosGUI extends JFrame {
 
     private final ArbolArchivos arbol;
@@ -71,7 +70,6 @@ public class SistemaArchivosGUI extends JFrame {
         return b;
     }
 
-    // ---------- Acciones ----------
 
     void crearDirectorio() {
         String nombre = campoNombre.getText();
@@ -98,7 +96,6 @@ public class SistemaArchivosGUI extends JFrame {
         modificar(() -> arbol.eliminar(nombre), null);
     }
 
-    /** Ejecuta una operación del árbol y muestra en la ventana lo que imprime. */
     private void modificar(BooleanSupplier operacion, String exito) {
         PrintStream original = System.out;
         ByteArrayOutputStream bytes = new ByteArrayOutputStream();
@@ -168,7 +165,6 @@ public class SistemaArchivosGUI extends JFrame {
         JOptionPane.showMessageDialog(this, mensaje, "Aviso", JOptionPane.WARNING_MESSAGE);
     }
 
-    // ---------- Dibujo del árbol ----------
 
     private class PanelArbol extends JPanel {
         private static final int ANCHO = 100, ALTO = 40, NIVEL = 75, MARGEN = 20;
@@ -190,7 +186,6 @@ public class SistemaArchivosGUI extends JFrame {
             });
         }
 
-        /** Columna según el recorrido inorden, fila según la profundidad. */
         void actualizar() {
             cajas.clear();
             int columna = 0, ancho = 0, alto = 0;
